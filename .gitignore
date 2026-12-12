@@ -1,0 +1,62 @@
+
+# ==============================
+# PYTHON
+# ==============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# ==============================
+# VIRTUAL ENVIRONMENTS
+# ==============================
+venv/
+.venv/
+env/
+backend/venv/
+
+# ==============================
+# ENVIRONMENT VARIABLES / SECRETS
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# DJANGO
+# ==============================
+db.sqlite3
+backend/db.sqlite3
+staticfiles/
+media/
+
+# ==============================
+# FRONTEND DEPENDENCIES
+# ==============================
+node_modules/
+frontend/node_modules/
+
+# ==============================
+# BUILD FILES
+# ==============================
+dist/
+frontend/dist/
+build/
+
+# ==============================
+# VERCEL
+# ==============================
+.vercel/
+
+# ==============================
+# EDITORS
+# ==============================
+.vscode/
+.idea/
+
+# ==============================
+# OPERATING SYSTEM
+# ==============================
+.DS_Store
+Thumbs.db
