@@ -20,39 +20,34 @@ SECRET_KEY = os.getenv(
 
 DEBUG = os.getenv("DEBUG", "True").lower() == "true"
 
-
 ALLOWED_HOSTS = [
-    '127.0.0.1',
-    'localhost',
-    '.vercel.app',
+    host.strip()
+    for host in os.getenv(
+        "ALLOWED_HOSTS",
+        "127.0.0.1,localhost,.vercel.app"
+    ).split(",")
+    if host.strip()
 ]
-
-CORS_ALLOWED_ORIGINS = [
-    'http://localhost:5173',
-    'http://127.0.0.1:5173',
-    'https://vaibhav-weather-truck-routing-front.vercel.app',
-]
-
 
 
 # --------------------------------------------------
 # CORS AND CSRF SETTINGS
 # --------------------------------------------------
 
-FRONTEND_URL = os.getenv("FRONTEND_URL", "").rstrip("/")
+FRONTEND_URL = os.getenv(
+    "FRONTEND_URL",
+    "https://vaibhav-weather-truck-routing-front.vercel.app"
+).rstrip("/")
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
+    FRONTEND_URL,
 ]
 
-if FRONTEND_URL:
-    CORS_ALLOWED_ORIGINS.append(FRONTEND_URL)
-
-CSRF_TRUSTED_ORIGINS = []
-
-if FRONTEND_URL:
-    CSRF_TRUSTED_ORIGINS.append(FRONTEND_URL)
+CSRF_TRUSTED_ORIGINS = [
+    FRONTEND_URL,
+]
 
 
 # --------------------------------------------------
@@ -85,6 +80,11 @@ MIDDLEWARE = [
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
+
+
+# --------------------------------------------------
+# URL CONFIGURATION
+# --------------------------------------------------
 
 ROOT_URLCONF = "config.urls"
 
