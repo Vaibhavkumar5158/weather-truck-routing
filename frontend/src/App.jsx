@@ -28,6 +28,9 @@ import {
 import './App.css'
 import RouteMap from './RouteMap'
 
+// Use the deployed Django API in production and localhost during local development.
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '')
+
 function App() {
   // Theme
   const [theme, setTheme] = useState(
@@ -63,7 +66,7 @@ function App() {
 
   // Backend connection
   useEffect(() => {
-    fetch('http://127.0.0.1:8000/api/')
+    fetch(`${API_BASE_URL}/api/`)
       .then(response => {
         if (!response.ok) {
           throw new Error('Backend unavailable')
@@ -129,7 +132,7 @@ function App() {
     setIsRouting(true)
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/routes/', {
+      const response = await fetch(`${API_BASE_URL}/api/routes/`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
